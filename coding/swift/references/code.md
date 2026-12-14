@@ -62,7 +62,8 @@
 ## Tests
 
 - New unit tests use Swift Testing (`@Test`, `#expect`, `try #require` instead of force unwraps,
-  parameterized tests); see Apple's `modernize-tests` skill. XCTest stays for UI tests.
+  parameterized tests); see Apple's `modernize-tests` skill. UI tests stay on XCTest until the
+  project moves to Xcode 27.3, which lets them use Swift Testing.
 
 ## Sources
 

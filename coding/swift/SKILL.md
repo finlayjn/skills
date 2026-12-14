@@ -1,6 +1,6 @@
 ---
 name: swift
-description: "Swift 6 and SwiftUI rules for app code beyond Apple's Xcode skills and swiftui-pro: strict concurrency under MainActor default isolation, nonisolated types, locks, Observation and models, money and percentages, data states, logging, secrets, formatting, availability, charts, live lists, layout stability, repeating animations, previews, accessibility, navigation, titles and bars. Load whenever writing, editing or reviewing Swift code."
+description: "Swift 6 and SwiftUI rules for app code beyond Apple's Xcode skills and swiftui-pro: strict concurrency under MainActor default isolation, nonisolated types, locks, Observation and models, money and percentages, data states, logging, secrets, formatting, availability, charts, live lists, layout stability, repeating animations, previews, accessibility, navigation, titles and bars, and Xcode tooling. Load whenever writing, editing or reviewing Swift code."
 title: "Swift"
 category: coding
 tags: ["swift", "swiftui", "ios", "concurrency"]
@@ -27,8 +27,6 @@ say so. Known differences:
   separately.)
 - **`ObservableObject` and Combine:** never, including for debouncers (`swiftui-pro` allows it).
 - **One type per file:** a view's nested model may share the view's file (`swiftui-pro` flags it).
-- **Rendering previews:** write previews but don't render them to judge the UI unless asked
-  (`swiftui-pro` suggests the Xcode MCP's `RenderPreview`).
 - **`toolbarMinimizeBehavior`:** iOS 27 renamed it `toolbarMinimizationBehavior`; Apple's
   `swiftui-whats-new-27` still shows the old name.
 
@@ -42,6 +40,8 @@ When you're unsure whether a rule applies, read the matching reference before wr
   to changes, controls, design systems, previews, accessibility.
 - `references/navigation.md`: split views and stacks, identity, titles, bars and scrolling,
   dated workarounds for platform bugs.
+- `references/tooling.md`: building and testing through the Xcode MCP, active scheme changes,
+  gates, project format, compiler errors and flags, profiling and memory.
 
 ## Rules that always apply
 

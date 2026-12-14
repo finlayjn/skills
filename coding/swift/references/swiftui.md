@@ -93,7 +93,6 @@ structure, environment, deprecated APIs and the accessibility basics.
   and loaded states.
 - Ask first when a preview would need a new seam for a dependency, a large sample graph or a
   refactor; say what it would take.
-- Write previews; don't render them to judge the UI unless asked.
 
 ## Accessibility
 
