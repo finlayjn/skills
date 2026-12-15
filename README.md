@@ -1,7 +1,8 @@
 # Skills
 
-Agent skills for Svelte, Swift and web frontends. Each one adds rules on top of the official
-skill or plugin for its framework, and says which one to load alongside it.
+Agent skills for Svelte, Swift, web frontends and keeping dependencies current. The language and
+framework skills add rules on top of the official skill or plugin for their framework, and say
+which one to load alongside it.
 
 ## Install
 
@@ -27,6 +28,10 @@ Or clone the repo and link the folders you want into your agent's skills folder 
 - [mobile-safari-pwa](frontend/mobile-safari-pwa/SKILL.md): iOS Safari and installed web app behaviour: toolbar tinting, safe areas, viewport and keyboard, manifest, storage, service workers and Web Push.
 - [web-performance](frontend/web-performance/SKILL.md): Measuring and improving load and runtime performance, with SvelteKit and Cloudflare notes and an audit procedure.
 - [web-ui](frontend/web-ui/SKILL.md): Browser behaviour for app UIs: native dialogs, scroll containers, sticky elements, infinite scroll, navigation UI and value formatting.
+
+## Tooling
+
+- [dependency-updates](tooling/dependency-updates/SKILL.md): Keeping dependencies current in any ecosystem: a categorised report (safe updates, achievable and blocked majors, unused, replacements, security, pins, toolchain), then implementing and verifying the approved updates.
 
 ## Conventions
 
