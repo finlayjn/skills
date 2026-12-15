@@ -26,6 +26,9 @@ Nothing warns about these: Tailwind and daisyUI ignore unknown classes, and
 - Label a select by wrapping it, so the label sits inside the control:
   `<label class="select"><span class="label">Type</span><select>…</select></label>`.
 - Group a field with `fieldset`, `fieldset-legend` and a `p.label` for the hint.
+- A field's corners come from `--radius-field`. With a large radius (pill fields), a borderless
+  `input` showing display-size text clips it to the pill: give it `rounded-none`, and draw the
+  focus ring on a wrapper (`has-[input:focus-visible]:outline-*`).
 
 ## Modals
 

@@ -30,6 +30,10 @@
   as well as `height`.
 - iOS 26.0 didn't reset `visualViewport.offsetTop` after the keyboard closed, which misplaces
   fixed elements. Re-read both after the field blurs.
+- Fixed elements stay where they are when the keyboard opens, so a bottom bar ends up behind it.
+  To keep one on the keyboard, raise it by `innerHeight − visualViewport.height −
+  visualViewport.offsetTop` while its field is focused, and set it back to 0 on blur rather than
+  trusting the last reading.
 - Drop the bottom safe-area padding while the keyboard is up.
 - iOS scrolls the window to reveal a focused field even when the document is scroll-locked, in
   Safari tabs and installed apps. Save `scrollY` before focus and restore it after blur.

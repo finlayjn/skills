@@ -5,6 +5,8 @@ The full accessibility rules are in the `accessibility` skill. These are the par
 - Give form controls a `font-size` of 16px or more. Smaller ones make iOS zoom on focus.
 - Never prevent that zoom with `maximum-scale=1` or `user-scalable=no`: they block zoom for
   people who need it.
+- For an amount typed on an on-page keypad, keep a real `<input>` with `inputmode="none"`: it
+  keeps focus, the caret and its semantics, and the system keyboard stays down.
 - Gate hover styles with `@media (hover: hover)`, so they don't stick after a tap.
 - Use `touch-action: manipulation` on custom controls, so a tap isn't held back for double-tap
   zoom.
