@@ -7,6 +7,12 @@
   `{let draft = $state(…)}` when the value must be reactive.
 - A `{#snippet}` written inside a component's tags becomes a prop of that component. Shared
   snippets go at the template root, or svelte-check reports "X does not exist in Props".
+- Svelte 5.57.2 and earlier, server render: the `style:` shorthand on a `$derived` (or
+  `$derived.by`) of the same name prints the derived's function, not its value, so the style is
+  missing until hydration (`const color = $derived(…)` with `style:color`). `style:color={color}`
+  compiles right, but Prettier rewrites it to the shorthand, so name the variable differently
+  (`style:color={tint}`). Props and `$state` aren't affected. Remove this note once a Svelte
+  release fixes it.
 
 ## Whitespace
 
