@@ -11,7 +11,10 @@
 - Stream non-essential data by returning an unawaited promise from a server `load`. Promises from
   universal loads (`+page.ts`) aren't streamed during SSR.
 - Prerender pages that are the same for every visitor (`export const prerender = true`), so
-  they're served as static assets. Hooks don't run per request for them.
+  they're served as static assets. Hooks don't run per request for them, so don't prerender when
+  the CSP uses per-request nonces (`csp.mode: 'nonce'`, or a CSP set in a hook): a static page
+  can't carry one. `csp.mode: 'auto'` uses hashes on prerendered pages instead. Otherwise, cache
+  the dynamic response with headers.
 
 ## SvelteKit: images and fonts
 
