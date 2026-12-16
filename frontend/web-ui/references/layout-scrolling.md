@@ -14,6 +14,10 @@
 - `position: sticky` inside a padded scroller sticks below the padding, not at the scroller's
   edge, in every engine (the spec text disagrees; CSSWG #3352 is open). To stick flush, move the
   padding onto the content or replace it with a spacer element.
+- To detect when a sticky element is stuck without measuring on every scroll, watch its parent
+  with an `IntersectionObserver` whose `rootMargin` shrinks the root to a thin band just above the
+  sticky line. End the band a fraction of a pixel above the line: boxes that only touch count as
+  intersecting, so an element resting exactly on its line would read as stuck.
 - Add `scrollbar-gutter: stable` (Baseline 2024) to scrollers whose overflow comes and goes
   (filtered lists, panes), so content doesn't shift sideways when a classic scrollbar appears.
 
