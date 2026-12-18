@@ -32,8 +32,10 @@
   Morphing between two separately rendered views animates two pictures, and the real view
   jumps into place at the end wherever it doesn't match them exactly.
 - A snapshot is a flat picture of the element alone: what shows through a transparent element
-  isn't in it. Give regions that move an opaque background while the transition runs, and give
-  a morphing group a background wherever its picture is narrower than the group.
+  isn't in it. Give regions that move an opaque background while the transition runs, at least
+  the window's height (`min-height: 100dvh`): a page shorter than the window, sliding in over
+  another, shows the one under it below its foot. Give a morphing group a background wherever
+  its picture is narrower than the group.
 - By default the old and new pictures stretch to the group's width and scale with it, which
   distorts text when the box changes shape. For anything whose box changes size (a panel that
   grows, a title whose box widens), show the pictures at their natural size, anchored top left

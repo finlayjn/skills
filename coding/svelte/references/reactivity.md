@@ -53,6 +53,10 @@
 
 - Deep `$state` wraps every object in a proxy, which costs time on large data. Data that's
   only ever replaced (API responses, chart series) uses `$state.raw`.
+- Deep `$state` stores a proxy, not the object assigned to it, so `state === original` is
+  always false (only a dev-mode warning, `state_proxy_equality_mismatch`, says so). When
+  identity matters (a token for "is this still the latest request?"), hold it in `$state.raw`,
+  or compare a key instead.
 
 ## Props and page data
 
