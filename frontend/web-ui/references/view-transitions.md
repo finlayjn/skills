@@ -39,6 +39,14 @@
   grows, a title whose box widens), show the pictures at their natural size, anchored top left
   (`inset: 0 auto auto 0; width: auto; height: auto` on `::view-transition-old()` and
   `::view-transition-new()`), and clip the group (`overflow: clip`).
+- Fix the size of anything on the new side that would change size during the transition (a
+  page whose content is still loading, a page that gains a scrollbar): give it a fixed height
+  and clip its overflow while the transition runs, and reserve the scrollbar's room
+  (`scrollbar-gutter: stable`). Some browsers keep the new picture at the size it was captured
+  at and squeeze the live content into it (Firefox 160).
+- Values that size the new side must be current at capture. A custom property published from a
+  `ResizeObserver` (a header's height) can still hold the old view's value, since some browsers
+  capture before observers run: measure and set it synchronously in the update callback.
 - The new side is live and keeps rendering during the transition. Hold back changes that would
   move its layout mid-transition (a list that loads, an image that decodes) until
   `transition.finished`.
