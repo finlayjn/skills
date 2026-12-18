@@ -127,6 +127,7 @@ changes, and refresh all of it as part of the same request:
   `document.startViewTransition` has started, only where the browser supports it and never
   under `prefers-reduced-motion`. Skip shallow navigations (`navigation.shallow`). Name only
   the parts that morph, only while the transition runs, and call `flushSync()` after naming
-  them, before starting the transition.
+  them, before starting the transition. The `web-ui` skill's `references/view-transitions.md`
+  covers names, snapshots and motion.
 - The browser restores only the window's scroll position. Reset or restore inner scrollers
   yourself on navigation (`afterNavigate`, or `snapshot` to restore them on Back).

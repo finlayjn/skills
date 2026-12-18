@@ -6,7 +6,7 @@ category: frontend
 tags: ["html", "css", "dialog", "scrolling", "infinite-scroll", "intl", "layout"]
 globs: ["**/*.svelte", "**/*.tsx", "**/*.jsx", "**/*.vue", "**/*.html", "**/*.css"]
 metadata:
-  date: 2026-11-24
+  date: 2026-12-17
 ---
 
 # Web UI
@@ -22,8 +22,9 @@ When you're unsure whether a rule applies, read the matching reference before wr
 - `references/layout-scrolling.md`: scroll containers, sticky elements, flex and size
   containment, mirrored scrollers, scroll chaining and anchoring.
 - `references/infinite-scroll.md`: sentinels and observers, runaway loads, masonry, long feeds.
-- `references/navigation.md`: view transitions, inner scroll positions, server-rendered
-  responsive layout.
+- `references/navigation.md`: inner scroll positions, server-rendered responsive layout.
+- `references/view-transitions.md`: starting one, names, snapshots that don't jump, stretch
+  or show through, and moving content with a morph.
 - `references/values.md`: data states, numbers, units, `Intl` formatters, dates on the server,
   tests.
 

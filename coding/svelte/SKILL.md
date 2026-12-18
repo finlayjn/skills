@@ -6,7 +6,7 @@ category: coding
 tags: ["svelte", "sveltekit"]
 globs: ["**/*.svelte", "**/*.svelte.ts", "**/*.svelte.js", "**/+*.ts", "**/+*.js", "**/*.remote.ts"]
 metadata:
-  date: 2026-11-24
+  date: 2026-12-17
 ---
 
 # Svelte
