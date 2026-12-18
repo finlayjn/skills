@@ -68,6 +68,11 @@
   last one goes.
 - `start` runs once, so state it reads doesn't restart it. To reconnect when an input changes,
   derive a new instance from that input.
+- Readers that swap during a navigation (a chart on both the old and the new page) can overlap:
+  the new one subscribes before the old one unsubscribes. With a server-side subscription keyed
+  by topic, the late unsubscribe drops the new reader's too. Own the subscription in one shared
+  store that counts its readers, and release it a few seconds after the last one leaves, so a
+  page change reuses it instead of resubscribing.
 - A shared clock is the same pattern: one ticking source that runs only while something reads
   it, instead of a `setInterval` per component.
 - Imperative work tied to a component and to navigation can run from `onMount` plus

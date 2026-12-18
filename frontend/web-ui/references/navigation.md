@@ -2,12 +2,7 @@
 
 ## View transitions
 
-- Start a view transition only where `document.startViewTransition` exists and
-  `prefers-reduced-motion: reduce` doesn't match. Otherwise apply the update directly.
-- A `view-transition-name` must be unique among rendered elements while the transition runs;
-  a duplicate skips the whole transition. Set names only on the parts that morph (the source in
-  the old view, the target in the new one), only for the duration of the transition, and remove
-  them afterwards. Never give every item in a list a static name.
+Starting, naming, snapshots and motion: see `view-transitions.md`.
 
 ## Scroll positions
 
@@ -30,8 +25,5 @@
 
 ## Sources
 
-- CSS View Transitions 1: https://drafts.csswg.org/css-view-transitions-1/
-- MDN, View Transition API: https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API
-- MDN, prefers-reduced-motion: https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion
 - HTML, history scroll restoration: https://html.spec.whatwg.org/multipage/nav-history-apis.html#scroll-restoration-mode
 - SvelteKit, snapshots: https://svelte.dev/docs/kit/snapshots

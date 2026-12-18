@@ -27,7 +27,7 @@ Or clone the repo and link the folders you want into your agent's skills folder 
 - [layerchart](frontend/layerchart/SKILL.md): LayerChart 2 rules for Svelte: feeding data, animation, large and streaming series, rendering layers and bundle size.
 - [mobile-safari-pwa](frontend/mobile-safari-pwa/SKILL.md): iOS Safari and installed web app behaviour: toolbar tinting, safe areas, viewport and keyboard, manifest, storage, service workers and Web Push.
 - [web-performance](frontend/web-performance/SKILL.md): Measuring and improving load and runtime performance, with SvelteKit and Cloudflare notes and an audit procedure.
-- [web-ui](frontend/web-ui/SKILL.md): Browser behaviour for app UIs: native dialogs, scroll containers, sticky elements, infinite scroll, navigation UI and value formatting.
+- [web-ui](frontend/web-ui/SKILL.md): Browser behaviour for app UIs: native dialogs, scroll containers, sticky elements, infinite scroll, view transitions, navigation UI and value formatting.
 
 ## Tooling
 
