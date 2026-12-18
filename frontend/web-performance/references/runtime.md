@@ -19,6 +19,11 @@
 
 ## Animation and per-frame loops
 
+- Animate only `transform` and `opacity`, which the compositor runs. Anything else (`left` and
+  `right`, sizes, `border-radius`, masks, `background-position`) repaints or lays out on the
+  main thread every frame, competing with whatever mounts meanwhile. A view transition group's
+  size animation counts: WebKit runs it on the main thread. On iPhones that's the display rate
+  at best and 30 fps in Low Power Mode (Safari 27.2).
 - Never call `getBoundingClientRect()` or other layout reads inside a per-frame loop. Measure
   once, and again on resize.
 - Precompute constants and cache strings such as style values outside the loop.

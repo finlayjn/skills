@@ -53,13 +53,36 @@
 
 ## Motion
 
+- Slide the root's pictures rather than naming something many screens tall (a whole page): a
+  named element's picture is one texture of its full height, while the root's are a screen
+  each. Keep an arriving page to one screen while the transition runs.
+- Where a box changes size, animate its pictures' `transform` (translate and scale between the
+  two boxes, measured as each side is named and passed in custom properties) rather than the
+  group's width and height, which WebKit animates on the main thread (Safari 27.2).
 - Move the content inside a morphing region along with it. When a header grows or shrinks, the
   content below it would jump to its new place at the end. Measure the difference as the
   transition starts and pass it in a custom property that the content's keyframes animate from.
 - Dividers belong to what moves. During the transition, draw the rule on the moving element and
   hide the static one, so it travels with the element and lands exactly on the static rule.
 
+## Glass
+
+- A backdrop filter sees nothing past an ancestor with opacity below 1 (a backdrop root), so a
+  glass pane turns clear while a parent fades, in any animation. Fade the glass element itself,
+  and scale or move the parent.
+- A picture of glass is clear: it's taken of the element alone, with nothing behind it to blur.
+  Draw the blur on the transition's own pseudo-elements: `backdrop-filter` on
+  `::view-transition-group()` (with the pane's border, radius and tint, and its pictures
+  hidden) for a pane whose contents don't matter, or on `::view-transition-old()` and
+  `::view-transition-new()` for one whose contents show. Target several at once with
+  `view-transition-class`. Safari 27.2 supports both.
+- Safari rebuilds a pane's blur a frame after the transition ends, so it blinks clear. Hold the
+  real panes on a solid fill (a class on the root) until two animation frames after
+  `transition.finished`.
+
 ## Sources
+
+- Filter Effects 2, backdrop root: https://drafts.fxtf.org/filter-effects-2/#BackdropRoot
 
 - CSS View Transitions 1: https://drafts.csswg.org/css-view-transitions-1/
 - MDN, View Transition API: https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API
