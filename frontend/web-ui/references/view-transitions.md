@@ -59,6 +59,10 @@
 - Where a box changes size, animate its pictures' `transform` (translate and scale between the
   two boxes, measured as each side is named and passed in custom properties) rather than the
   group's width and height, which WebKit animates on the main thread (Safari 27.2).
+- A picture that moves inside a group that clips (`overflow: clip`) shows only within the
+  group's box, which stays where the element ends up: a column sliding in appears from that
+  box's edge, not the window's. Slide the group instead, with `translate`, so it keeps the
+  `transform` the browser places it with.
 - Move the content inside a morphing region along with it. When a header grows or shrinks, the
   content below it would jump to its new place at the end. Measure the difference as the
   transition starts and pass it in a custom property that the content's keyframes animate from.
