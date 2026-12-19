@@ -12,6 +12,10 @@ The full accessibility rules are in the `accessibility` skill. These are the par
   zoom.
 - Start pointer capture (`setPointerCapture`) only after the pointer moves past a small threshold,
   so taps still fire `click`.
+- A tap focuses the tapped button after the finger lifts, and the tap's `click` can report
+  `pointerType` `"mouse"` (Safari 27.2). Judge touch from `pointerdown`, and drive focus-based UI
+  such as tooltips only when the element matches `:focus-visible`, or a tap opens it under the
+  finger.
 - `mask-image` clips the native focus outline. On a masked element, draw your own focus ring
   inside the mask or on an unmasked wrapper.
 

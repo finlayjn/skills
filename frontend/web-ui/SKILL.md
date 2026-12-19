@@ -22,7 +22,8 @@ When you're unsure whether a rule applies, read the matching reference before wr
 - `references/layout-scrolling.md`: scroll containers, sticky elements, flex and size
   containment, mirrored scrollers, scroll chaining and anchoring.
 - `references/infinite-scroll.md`: sentinels and observers, runaway loads, masonry, long feeds.
-- `references/navigation.md`: inner scroll positions, server-rendered responsive layout.
+- `references/navigation.md`: inner scroll positions, history kept by the app, server-rendered
+  responsive layout.
 - `references/view-transitions.md`: starting one, names, snapshots that don't jump, stretch
   or show through, motion that stays smooth on phones, and glass panes in a transition.
 - `references/values.md`: data states, numbers, units, `Intl` formatters, dates on the server,

@@ -14,6 +14,14 @@ Starting, naming, snapshots and motion: see `view-transitions.md`.
   reuses the same page component with different parameters. SvelteKit: a page's `snapshot` export
   stores state per history entry.
 
+## History kept by the app
+
+- An in-app Back with no matching entry behind it (a fresh load, a deep link) navigates "up" to
+  a fallback page. Replace the current history entry rather than pushing, or two pages can send
+  Back to each other forever.
+- An app that keeps its own trail of visited pages (for a Back button, breadcrumbs) must also
+  record navigations that replace the current entry, or its trail drifts from the browser's.
+
 ## Responsive layout on the server
 
 - For layout that is server-rendered, choose between layouts with CSS media or container
